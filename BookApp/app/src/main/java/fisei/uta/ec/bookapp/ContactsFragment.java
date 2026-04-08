@@ -122,7 +122,8 @@ public class ContactsFragment extends Fragment implements LoaderManager.LoaderCa
     public void onResume() {
         super.onResume();
 
-        LoaderManager.getInstance(this).initLoader(CONTACTS_LOADER, null, this);
+        LoaderManager.getInstance(this)
+                .restartLoader(CONTACTS_LOADER, null, this);
     }
 
 }
