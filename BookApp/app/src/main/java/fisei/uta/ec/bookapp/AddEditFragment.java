@@ -171,9 +171,9 @@ public class AddEditFragment extends Fragment implements LoaderManager.LoaderCal
             emailTextInputLayout.setError(null);
         }
 
+        String telefonoInput = phoneTextInputLayout.getEditText().getText().toString();
 
         if (!telefono.matches("\\d{10}")){
-
 
             phoneTextInputLayout.setError("Debe tener 10 dígitos");
             return;
