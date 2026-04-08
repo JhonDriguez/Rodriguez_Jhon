@@ -173,6 +173,8 @@ public class AddEditFragment extends Fragment implements LoaderManager.LoaderCal
 
 
         if (!telefono.matches("\\d{10}")){
+
+
             phoneTextInputLayout.setError("Debe tener 10 dígitos");
             return;
         } else {
