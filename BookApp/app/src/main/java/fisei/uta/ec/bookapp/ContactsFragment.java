@@ -118,4 +118,11 @@ public class ContactsFragment extends Fragment implements LoaderManager.LoaderCa
         contactsAdapter.swapCursor(null);
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        LoaderManager.getInstance(this).initLoader(CONTACTS_LOADER, null, this);
+    }
+
 }
