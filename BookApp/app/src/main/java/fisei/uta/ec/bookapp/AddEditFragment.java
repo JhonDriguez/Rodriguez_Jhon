@@ -173,6 +173,9 @@ public class AddEditFragment extends Fragment implements LoaderManager.LoaderCal
 
         String telefonoInput = phoneTextInputLayout.getEditText().getText().toString();
 
+        telefono = telefonoInput.replaceAll("[\\s-]", "");
+
+
         if (!telefono.matches("\\d{10}")){
 
             phoneTextInputLayout.setError("Debe tener 10 dígitos");
@@ -180,7 +183,6 @@ public class AddEditFragment extends Fragment implements LoaderManager.LoaderCal
         } else {
             phoneTextInputLayout.setError(null);
         }
-
 
         if (!zip.matches("\\d{5}")){
             zipTextInputLayout.setError("ZIP inválido (5 dígitos)");
