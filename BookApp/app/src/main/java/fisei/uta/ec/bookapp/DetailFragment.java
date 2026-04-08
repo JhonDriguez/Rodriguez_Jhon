@@ -138,7 +138,6 @@ public class DetailFragment extends Fragment implements LoaderManager.LoaderCall
 
         if (contactUri == null) return;
 
-
         final ContentValues values = new ContentValues();
         values.put(DatabaseDescription.Contact.COLUMN_NAME, nameTextView.getText().toString());
         values.put(DatabaseDescription.Contact.COLUMN_PHONE, phoneTextView.getText().toString());
@@ -149,20 +148,26 @@ public class DetailFragment extends Fragment implements LoaderManager.LoaderCall
         values.put(DatabaseDescription.Contact.COLUMN_ZIP, zipTextView.getText().toString());
 
 
-        requireActivity().getContentResolver().delete(contactUri, null, null);
-
+        if (getActivity() != null) {
+            getActivity().getContentResolver().delete(contactUri, null, null);
+        }
 
         Snackbar.make(requireView(), "Contacto eliminado", Snackbar.LENGTH_LONG)
                 .setAction("DESHACER", v -> {
 
+                    if (getActivity() != null) {
+                        Uri uri = getActivity().getContentResolver()
+                                .insert(DatabaseDescription.Contact.CONTENT_URI, values);
 
-                    requireActivity().getContentResolver()
-                            .insert(DatabaseDescription.Contact.CONTENT_URI, values);
+
+                        if (uri != null) {
+                            getActivity().getContentResolver().notifyChange(uri, null);
+                        }
+                    }
                 })
                 .addCallback(new Snackbar.Callback() {
                     @Override
                     public void onDismissed(Snackbar snackbar, int event) {
-
 
                         if (event != Snackbar.Callback.DISMISS_EVENT_ACTION) {
                             if (listener != null) {
