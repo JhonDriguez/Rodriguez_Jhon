@@ -180,6 +180,7 @@ public class AddEditFragment extends Fragment implements LoaderManager.LoaderCal
             phoneTextInputLayout.setError("Debe tener 10 dígitos");
             return;
         } else {
+
             phoneTextInputLayout.setError(null);
         }
 
