@@ -184,6 +184,7 @@ public class AddEditFragment extends Fragment implements LoaderManager.LoaderCal
             phoneTextInputLayout.setError(null);
         }
 
+
         if (!zip.matches("\\d{5}")){
             zipTextInputLayout.setError("ZIP inválido (5 dígitos)");
             return;
