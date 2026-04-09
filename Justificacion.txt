@@ -1,0 +1,4 @@
+API 35
+
+Primero se hizo cambios en el archivo java AddEditFragment
+Específicamente en el if de teléfono en donde se valido que se ingresen 10 dígitos 
