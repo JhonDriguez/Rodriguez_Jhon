@@ -172,12 +172,10 @@ public class AddEditFragment extends Fragment implements LoaderManager.LoaderCal
         }
 
         String telefonoInput = phoneTextInputLayout.getEditText().getText().toString();
-
+        telefono = telefonoInput.replaceAll("[\\s-]", "");
 
 
         if (!telefono.matches("\\d{10}")){
-
-            telefono = telefonoInput.replaceAll("[\\s-]", "");
 
             phoneTextInputLayout.setError("Debe tener 10 dígitos");
             return;

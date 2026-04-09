@@ -1,0 +1,21 @@
+1. Describa paso a paso qué ocurre en su aplicación cuando el usuario 
+guarda un contacto. 
+(Debe mencionar clases o componentes utilizados) 
+
+Cuando el usuario guarda se activan las validaciones que se encuentran en AddEditFragment como lo son las validaciones del teléfono, el zip , el nombre que y el correo que si una de estas falla o no se completa de acuerdo a lo requerido no deja guardar el libro.
+ 
+
+2. Indique cómo se almacenan los datos del contacto en su aplicación. 
+(Mencione los componentes utilizados)  
+
+
+
+3. Explique cómo se realiza la navegación entre pantallas o fragments en su 
+aplicación.
+
+  
+
+4. Mencione un problema que podría ocurrir si una operación costosa se 
+ejecuta en la interfaz (UI) y explique por qué.
+
+
